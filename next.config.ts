@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  output: "standalone",
+  output: "export",
+  trailingSlash: true,
+  devIndicators: false,
+  turbopack: { root: __dirname },
+  outputFileTracingRoot: __dirname,
 };
 
 export default nextConfig;

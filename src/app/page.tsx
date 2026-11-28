@@ -1,9 +1,19 @@
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { Hero } from "@/components/sections/Hero";
+import { RoomsAndPlanner } from "@/components/sections/RoomsAndPlanner";
+import { HotelHouse } from "@/components/sections/HotelHouse";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="text-muted-foreground">
-        Clone target not yet built. Run <code className="font-mono text-foreground">/clone-website</code> to start.
-      </p>
-    </main>
+    <>
+      <SiteHeader />
+      <main id="main">
+        <Hero />
+        <RoomsAndPlanner />
+        <HotelHouse />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
