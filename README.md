@@ -18,3 +18,4 @@ The photographs and original logo belong to The Gibs Hotel. The local logo has a
 
 STIX Two Text is bundled under the SIL Open Font License in `public/fonts/STIX-OFL.txt`.
 # Gibs
+# Gibs
