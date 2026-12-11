@@ -1,39 +1,51 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
-import { Box, Expand, ImageIcon, X } from "lucide-react";
-import { ReferenceImage } from "@/components/ReferenceImage";
+import { useState, useSyncExternalStore } from "react";
+import { ArrowLeft, ArrowRight, Box, Expand, ImageIcon, Play } from "lucide-react";
+import { HotelPhoto } from "@/components/HotelPhoto";
+import { PhotoLightbox } from "@/components/PhotoLightbox";
 import { RoomTour } from "@/components/tour/RoomTour";
-import type { Room } from "@/lib/hotel";
+import { hotel, type Room } from "@/lib/hotel";
 
-function subscribe(listener: () => void) {
+function subscribeToHash(listener: () => void) {
   window.addEventListener("hashchange", listener);
   return () => window.removeEventListener("hashchange", listener);
 }
-const tourSelected = () => window.location.hash === "#tour";
-const photoDefault = () => false;
+const isTourSelected = () => window.location.hash === "#tour";
+const defaultToPhoto = () => false;
 
 export function RoomGallery({ room }: { room: Room }) {
-  const tour = useSyncExternalStore(subscribe, tourSelected, photoDefault);
-  const lightbox = useRef<HTMLDialogElement>(null);
+  const tour = useSyncExternalStore(subscribeToHash, isTourSelected, defaultToPhoto);
+  const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState(false);
+  const photos = [room.photo, ...(room.otherPhotos ?? [])];
+  function move(step: number) {
+    setIndex((current) => (current + step + photos.length) % photos.length);
+  }
   return (
-    <section className="room-gallery" aria-label={room.name + " gallery"}>
-      <span id="tour" className="viewer-anchor" /><span id="photo" className="viewer-anchor" />
+    <section className="room-gallery" aria-label={room.name + " gallery"} id="photo">
+      <span id="tour" className="viewer-anchor" aria-hidden="true" />
       <div className="viewer-toolbar">
         <div className="viewer-modes" role="group" aria-label="Room views">
-          <a className={tour ? "" : "active"} aria-current={!tour ? "true" : undefined} href="#photo"><ImageIcon size={17} />Photograph</a>
-          <a className={tour ? "active" : ""} aria-current={tour ? "true" : undefined} href="#tour"><Box size={17} />3D tour</a>
+          <a href="#photo" aria-current={!tour ? "true" : undefined}><ImageIcon size={16} />Photograph</a>
+          <a href="#tour" aria-current={tour ? "true" : undefined}><Box size={16} />3D tour</a>
         </div>
-        {!tour && <button className="enlarge-photo" type="button" onClick={() => lightbox.current?.showModal()}><Expand size={16} /><span>Full photograph</span></button>}
-        {tour && <span className="model-note">Illustrated bedroom layout</span>}
+        <div className="viewer-actions">
+          <a href={hotel.film}><Play size={15} />Hotel film</a>
+          {!tour && <button className="enlarge-photo" type="button" aria-label="Full photograph" onClick={() => setOpen(true)}><Expand size={16} /><span>Full photograph</span></button>}
+        </div>
       </div>
-      {tour ? <RoomTour room={room} /> : <div className="detail-photo">
-        <ReferenceImage name={room.image} root="../../" alt={room.alt} loading="eager" fetchPriority="high" sizes="94vw" />
-      </div>}
-      <dialog ref={lightbox} aria-label={room.name + " full photograph"} className="photo-lightbox" onClick={(event) => { if (event.target === lightbox.current) lightbox.current?.close(); }}>
-        <button type="button" aria-label="Close full photograph" className="dialog-close" onClick={() => lightbox.current?.close()}><X size={21} /></button>
-        <ReferenceImage root="../../" name={room.image} alt={room.alt} sizes="100vw" />
-      </dialog>
+      {tour ? <RoomTour key={room.id} room={room} /> : (
+        <div className="detail-photo">
+          <HotelPhoto photo={photos[index]} root="../../" loading="eager" fetchPriority="high" sizes="94vw" />
+          {photos.length > 1 && <div className="room-photo-controls">
+            <button className="circle-button" type="button" aria-label="Previous room photograph" onClick={() => move(-1)}><ArrowLeft size={16} /></button>
+            <span aria-live="polite">{index + 1} / {photos.length}</span>
+            <button className="circle-button" type="button" aria-label="Next room photograph" onClick={() => move(1)}><ArrowRight size={16} /></button>
+          </div>}
+        </div>
+      )}
+      {!tour && open && <PhotoLightbox root="../../" photos={photos} index={index} onChange={setIndex} onClose={() => setOpen(false)} />}
     </section>
   );
 }

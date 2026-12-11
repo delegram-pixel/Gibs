@@ -9,12 +9,12 @@
 .room-facts svg { width: 17px; height: 17px; stroke-width: 1.45; }
 .room-gallery { position: relative; }
 .viewer-anchor { position: absolute; top: 0; scroll-margin-top: .5rem; }
-.viewer-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .55rem; padding: .55rem clamp(.6rem,1.3vw,1.5rem); background: #e8eae0; border-block: 1px solid var(--line); }
-.viewer-modes { display: flex; gap: .2rem; }
-.viewer-modes a, .enlarge-photo { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .5rem .9rem; font-size: .82rem; font-weight: 500; border-radius: 2px; white-space: nowrap; }
-.viewer-modes a.active, .tour-stations button[aria-pressed="true"] { background: var(--forest); color: var(--linen); }
+.viewer-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem .55rem; padding: .55rem clamp(.6rem,1.3vw,1.5rem); background: #e8eae0; border-block: 1px solid var(--line); }
+.viewer-modes, .viewer-actions { display: flex; align-items: center; gap: .2rem; }
+.viewer-actions { margin-inline-start: auto; }
+.viewer-toolbar a, .enlarge-photo { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .5rem .9rem; font-size: .82rem; font-weight: 500; border-radius: 2px; white-space: nowrap; }
+.viewer-modes a[aria-current="true"], .tour-stations button[aria-pressed="true"] { background: var(--forest); color: var(--linen); }
 .viewer-toolbar svg, .tour-tools svg { stroke-width: 1.55; }
-.model-note { font-size: .76rem; color: var(--quiet); text-align: right; line-height: 1.4; }
 .detail-photo { background: #e4e5dc; overflow: hidden; }
 .detail-photo img { display: block; width: 100%; height: auto; max-height: 78svh; object-fit: contain; }
 .detail-notes { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.8rem 10%; padding-block: clamp(2.75rem,5vw,6rem); }
@@ -48,10 +48,9 @@
   .detail-notes { grid-template-columns: 1fr; }
   .room-facts { gap: .6rem 1rem; }
   .room-facts li { font-size: .76rem; }
-  .viewer-modes a { padding-inline: .68rem; }
+  .viewer-toolbar a { padding-inline: .5rem; }
   .enlarge-photo { padding-inline: .6rem; }
   .enlarge-photo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .model-note { max-width: 6.7rem; font-size: .67rem; }
   .tour-tools { right: .6rem; bottom: .6rem; }
 }
 @media (prefers-reduced-motion: no-preference) {

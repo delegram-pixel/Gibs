@@ -1,8 +1,8 @@
 {
-  "name": "alder-house-hotel",
+  "name": "gibs-hotel",
   "version": "0.3.1",
   "private": true,
-  "description": "A boutique hotel website and guest stay planner.",
+  "description": "The Gibs Hotel in Port Harcourt, with room rates, hotel photography and a guest stay planner.",
   "author": "JCodesMore",
   "license": "MIT",
   "engines": {

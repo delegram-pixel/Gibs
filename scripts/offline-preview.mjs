@@ -24,7 +24,14 @@ async function makePreview(directory) {
   await writeFile(path.join(directory, "preview.html"), html);
 }
 
-await makePreview(root);
-for (const room of await readdir(path.join(root, "rooms"), { withFileTypes: true })) {
-  if (room.isDirectory()) await makePreview(path.join(root, "rooms", room.name));
+async function makePagePreviews(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  if (entries.some((entry) => entry.name === "index.html")) await makePreview(directory);
+  for (const entry of entries) {
+    if (entry.isDirectory() && !entry.name.startsWith("_") && !["images", "scripts", "fonts"].includes(entry.name)) {
+      await makePagePreviews(path.join(directory, entry.name));
+    }
+  }
 }
+
+await makePagePreviews(root);
