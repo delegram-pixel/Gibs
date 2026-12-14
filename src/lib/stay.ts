@@ -1,4 +1,4 @@
-import type { Room } from "@/lib/hotel";
+import { hotel, roomRate, type Room } from "@/lib/hotel";
 
 export type Stay = { arrival: string; departure: string; guests: number };
 
@@ -17,28 +17,44 @@ export function nextDay(date: string) {
 }
 
 export function dateLabel(date: string, withYear = false) {
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("en-GB", {
     month: "short", day: "numeric", ...(withYear && { year: "numeric" }),
   }).format(new Date(date + "T12:00:00"));
 }
 
 export function staySummary(stay: Stay) {
   return dateLabel(stay.arrival, true) + " – " + dateLabel(stay.departure, true) +
-    " · " + stay.guests + (stay.guests === 1 ? " guest" : " guests");
+    " · " + guestLabel(stay.guests);
+}
+
+export function guestLabel(count: number) {
+  return count === 4 ? "4+ guests" : count + (count === 1 ? " guest" : " guests");
+}
+
+export function reservationEmail(room: Room, stay?: Stay | null) {
+  const subject = "Reservation enquiry · " + room.name;
+  const body = [
+    "Hello The Gibs Hotel,", "",
+    "I would like to enquire about the " + room.name + ".",
+    ...(stay ? ["My stay: " + staySummary(stay) + "."] : []),
+    "Please confirm availability and the current rate. Thank you.",
+  ].join("\n");
+  return "mailto:" + hotel.reservations + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 }
 
 export function downloadStayPlan(room: Room, stay: Stay) {
   const content = [
-    "Alder House Hotel", "Hudson Valley, New York", "",
-    "Your stay plan", room.name, staySummary(stay), room.bed + " · " + room.area,
-    "", room.description, ...room.amenities, "",
-    "Check-in from 3 pm. Check-out by 11 am.",
-    "This itinerary is for planning only. A reservation has not been made.",
+    hotel.name, hotel.address, "",
+    "Your stay plan", room.name, staySummary(stay), roomRate(room) + " per night (published room-only rate)",
+    "", room.description, "",
+    "Check-in from 1 pm. Check-out by noon.",
+    "Contact the reservation desk to confirm availability and your rate.",
+    hotel.phone, hotel.reservations, hotel.booking,
   ].join("\n");
   const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "alder-house-" + room.id + "-" + stay.arrival + ".txt";
+  link.download = "gibs-hotel-" + room.id + "-" + stay.arrival + ".txt";
   document.body.appendChild(link);
   link.click();
   link.remove();

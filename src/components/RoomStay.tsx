@@ -1,34 +1,24 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { StayForm } from "@/components/StayForm";
+import { setPlannedStay, usePlannedStay } from "@/hooks/use-planned-stay";
 import type { Room } from "@/lib/hotel";
-import { downloadStayPlan, localDate, staySummary, type Stay } from "@/lib/stay";
-
-const subscribe = () => () => {};
-const readSearch = () => window.location.search;
-const empty = () => "";
-
-function readStay(search: string, capacity: number): Stay | null {
-  const params = new URLSearchParams(search);
-  const arrival = params.get("arrival") ?? "";
-  const departure = params.get("departure") ?? "";
-  const guests = Number(params.get("guests"));
-  const validDate = (date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date) && localDate(new Date(date + "T12:00:00")) === date;
-  return validDate(arrival) && validDate(departure) && arrival >= localDate() && departure > arrival &&
-    Number.isInteger(guests) && guests >= 1 && guests <= capacity ? { arrival, departure, guests } : null;
-}
+import { downloadStayPlan, reservationEmail, staySummary } from "@/lib/stay";
 
 export function RoomStay({ room }: { room: Room }) {
-  const search = useSyncExternalStore(subscribe, readSearch, empty);
-  const [saved, setSaved] = useState<Stay | null>(null);
+  const stay = usePlannedStay();
   return (
     <>
-      <StayForm key={search} forRoom capacity={room.capacity} initial={readStay(search, room.capacity)} onStay={(stay) => {
-        downloadStayPlan(room, stay);
-        setSaved(stay);
-      }} />
-      {saved && <p className="itinerary-status site-gutter" role="status">Your itinerary for {room.name} is ready. {staySummary(saved)}. Reservations are separate.</p>}
+      <StayForm forRoom stay={stay} onStayChange={setPlannedStay} />
+      {stay && <div className="itinerary-status site-gutter">
+        <p role="status"><strong>{room.name}</strong> · {staySummary(stay)}</p>
+        <p>Send these dates to reservations for availability and a confirmed rate.</p>
+        <div className="enquiry-actions">
+          <a href={reservationEmail(room, stay)} className="button button-green">Email reservations <ArrowUpRight size={16} /></a>
+          <button type="button" className="text-link" onClick={() => downloadStayPlan(room, stay)}>Download stay plan <Download size={15} /></button>
+        </div>
+      </div>}
     </>
   );
 }

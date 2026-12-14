@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, BedDouble, Download, UsersRound, X } from "lucide-react";
-import { ReferenceImage } from "@/components/ReferenceImage";
-import type { Room } from "@/lib/hotel";
+import { ArrowUpRight, BedDouble, Download, X } from "lucide-react";
+import { HotelPhoto } from "@/components/HotelPhoto";
+import { roomRate, type Room } from "@/lib/hotel";
 import { downloadStayPlan, staySummary, type Stay } from "@/lib/stay";
 
 type RoomDetailsProps = { room: Room; stay: Stay | null; onClose: () => void; onPlan: () => void };
@@ -16,14 +16,13 @@ export function RoomDetails({ room, stay, onClose, onPlan }: RoomDetailsProps) {
       onClick={(event) => { if (event.target === dialog.current) dialog.current?.close(); }}>
       <article>
         <div className="dialog-photo">
-          <ReferenceImage name={room.image} alt={room.alt} loading="eager" sizes="(max-width: 680px) 92vw, 620px" />
+          <HotelPhoto photo={room.photo} loading="eager" sizes="(max-width: 680px) 92vw, 620px" />
           <button className="dialog-close" aria-label="Close room details" onClick={() => dialog.current?.close()}><X size={20} /></button>
         </div>
         <div className="dialog-content">
           <h2 id="room-title">{room.name}</h2>
-          <div className="room-meta"><span><UsersRound /> Up to {room.capacity}</span><span><BedDouble /> {room.bed}</span><span>{room.area}</span></div>
+          <div className="room-meta"><span><BedDouble /> {roomRate(room)} per night</span><span>{room.area}</span></div>
           <p>{room.description}</p>
-          <ul className="room-amenities">{room.amenities.map((item) => <li key={item}>{item}</li>)}</ul>
           {stay ? (
             <div className="dialog-plan">
               <strong>{staySummary(stay)}</strong>

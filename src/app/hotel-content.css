@@ -1,0 +1,85 @@
+.text-link, .return-link { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 500; }
+.text-link { color: var(--forest); min-height: 42px; }
+.text-link:hover, .return-link:hover, .contact-directory a:hover, .footer-base a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.house-content > .text-link, .guest-guide > .text-link { margin-top: .55rem; }
+.footer-line { row-gap: 1.15rem; }
+.footer-base { flex-wrap: wrap; }
+.hotel-footer { border-top: 1px solid var(--line); }
+
+.page-heading { background: var(--forest); color: var(--linen); display: grid; }
+.page-heading-copy { padding-block: clamp(2rem, 4.3vw, 5.4rem); align-self: center; min-width: 0; }
+.return-link { color: #e0d8c2; margin-bottom: clamp(1.25rem, 2.5vw, 3rem); }
+.page-heading h1 { font-size: clamp(3.1rem, 5.8vw, 7rem); letter-spacing: -.058em; line-height: .98; }
+.page-heading p { margin-top: 1.1rem; max-width: 40rem; font-size: clamp(.95rem, 1.15vw, 1.14rem); line-height: 1.65; color: #e0e5d9; }
+.page-heading-image { display: block; width: 100%; height: 100%; max-height: 375px; aspect-ratio: 1.65; object-fit: cover; }
+.information-section { padding-block: clamp(3.1rem, 5.3vw, 6.3rem); }
+.information-section h2 { font-size: clamp(2.25rem, 3.6vw, 4.3rem); letter-spacing: -.05em; margin-bottom: 1.25rem; }
+.information-section .rooms-heading h2 { margin-bottom: 0; }
+.information-section h3 { font-size: clamp(1.6rem, 2.15vw, 2.6rem); letter-spacing: -.035em; margin-block: 1rem .65rem; }
+.information-section p, .information-section address { max-width: 39rem; font-size: .98rem; line-height: 1.75; color: var(--quiet); }
+.information-section address { font-style: normal; max-width: 27rem; }
+.reading-columns { display: grid; gap: 3rem; align-items: start; }
+.reading-columns > * { min-width: 0; }
+.reading-columns .text-link { margin-top: .7rem; }
+.lined-list li, .values-list li, .contact-directory > div { padding-block: .72rem; border-bottom: 1px solid var(--line); font-size: .93rem; }
+.values-list { display: grid; margin-top: 1.1rem; column-gap: 1.5rem; }
+.service-grid { display: grid; gap: 2.4rem 1.8rem; }
+.service-card img { width: 100%; aspect-ratio: 1.75; object-fit: cover; }
+.service-card p { max-width: 38rem; }
+.service-section + .service-section { background: var(--sage); }
+.experience-card .room-image-wrap { aspect-ratio: 1.85; }
+.experience-card:hover img { transform: scale(1.025); }
+.page-end { padding-block: 1rem; }
+.contact-directory dt { font-size: .75rem; color: var(--quiet); margin-bottom: .2rem; }
+.contact-directory dd { overflow-wrap: anywhere; }
+.contact-directory a { font-size: clamp(.97rem, 1.35vw, 1.25rem); }
+.policy-guide { padding-top: 0; }
+.policy-guide p { font-size: .9rem; }
+.offers-panel { padding: clamp(1.4rem, 3vw, 3rem); background: var(--sage); }
+.offers-panel a { display: flex; width: fit-content; }
+.enquiry-actions { display: flex; flex-wrap: wrap; gap: .7rem 1.25rem; align-items: center; margin-top: 1.15rem; }
+.enquiry-actions .text-link { margin: 0; }
+.itinerary-status { padding-bottom: 2rem !important; }
+.itinerary-status p + p { margin-top: .25rem; }
+
+.detail-photo { position: relative; }
+.room-photo-controls { display: flex; align-items: center; width: fit-content; gap: .6rem; margin: .6rem auto; font-size: .82rem; }
+.room-photo-controls .circle-button { background: var(--forest); color: var(--linen); }
+.gallery-section { padding-block: 2rem clamp(3rem, 5vw, 6rem); }
+.gallery-toolbar { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+.gallery-filters { display: flex; gap: .3rem; flex-wrap: wrap; }
+.gallery-filters button { padding: .5rem .85rem; min-height: 40px; border-radius: 2px; color: var(--forest); font-size: .85rem; }
+.gallery-filters button[aria-pressed="true"] { background: var(--forest); color: var(--linen); }
+.gallery-filters button:hover:not([aria-pressed="true"]) { background: var(--sage); }
+.property-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem 1.4rem; }
+.gallery-tile { display: grid; align-content: start; text-align: left; min-width: 0; }
+.gallery-crop { display: block; overflow: hidden; aspect-ratio: 1.5; background: var(--sage); }
+.gallery-crop img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease-out; }
+.gallery-tile:hover img { transform: scale(1.03); }
+.gallery-title { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .7rem; font: 400 1.3rem/1.2 var(--serif); }
+.gallery-title svg { flex-shrink: 0; }
+.hotel-lightbox { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 3.75rem max(1rem, 3vw) 1rem; background: #15251d; color: var(--linen); }
+.hotel-lightbox::backdrop { background: #15251d; }
+.hotel-lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; }
+.hotel-lightbox .dialog-close { z-index: 1; }
+.lightbox-image { width: 100%; height: 100%; object-fit: contain; }
+.lightbox-controls { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
+.lightbox-controls p { font: 400 clamp(1.02rem, 1.5vw, 1.4rem)/1.3 var(--serif); }
+.lightbox-controls p span { display: inline-block; margin-left: .7rem; font: .73rem/1.4 Inter, sans-serif; color: #d6dcce; white-space: nowrap; }
+
+@media (min-width: 600px) {
+  .property-gallery, .values-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) {
+  .page-heading.has-photo { grid-template-columns: 1fr 1fr; }
+  .page-heading-image { min-height: 320px; max-height: 510px; aspect-ratio: auto; }
+  .reading-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(3rem, 9vw, 10rem); }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .property-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) and (max-width: 979px) {
+  .hotel-nav, .hotel-nav.is-open { gap: .85rem; }
+  .hotel-nav a { font-size: .77rem; }
+}

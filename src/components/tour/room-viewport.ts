@@ -1,19 +1,22 @@
 import {
-  AmbientLight, DirectionalLight, HemisphereLight, Mesh, MeshStandardMaterial, PCFSoftShadowMap,
+  AmbientLight, DirectionalLight, HemisphereLight, Mesh, MeshStandardMaterial, PCFShadowMap,
   PerspectiveCamera, PlaneGeometry, Scene, ShadowMaterial, Vector3, WebGLRenderer,
   type BufferGeometry, type Material,
 } from "three";
 import { buildRoomModel } from "./room-model";
+import type { RoomTourStyle } from "@/lib/hotel";
 
 export type Viewpoint = "overview" | "doorway" | "window";
 export type TourControl = "left" | "right" | "up" | "down" | "closer" | "farther" | "reset";
 
-export function createRoomViewport(canvas: HTMLCanvasElement, roomId: string) {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
+export function createRoomViewport(canvas: HTMLCanvasElement, style: RoomTourStyle) {
+  const context = canvas.getContext("webgl2", { antialias: true, powerPreference: "low-power" });
+  if (!context) throw new Error("WebGL 2 is unavailable");
+  const renderer = new WebGLRenderer({ canvas, context });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
-  const model = buildRoomModel(roomId);
+  renderer.shadowMap.type = PCFShadowMap;
+  const model = buildRoomModel(style);
   const handedness = model.room.scale.x;
   const initialYaw = .67 * handedness;
   const scene = new Scene();

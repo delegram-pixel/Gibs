@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../components";
-@source "./page.tsx";
+@source "./**/*.tsx";
 
 @font-face {
   font-family: "STIX Two Text";
@@ -51,9 +51,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.04; }
 .skip-link:focus { transform: none; }
 .site-header { position: relative; z-index: 5; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
-.brand-type { display: grid; justify-items: center; font: 400 clamp(1.55rem, 2.25vw, 2.2rem)/1 var(--serif); letter-spacing: -.045em; white-space: nowrap; }
-.brand-type span { margin-top: .35rem; margin-right: -.35em; font: 500 .55rem/1 Inter, sans-serif; letter-spacing: .38em; text-transform: uppercase; }
-.hotel-brand img { width: clamp(28px, 2.5vw, 40px); height: auto; }
+.hotel-brand { display: inline-grid; justify-items: center; flex-shrink: 0; }
+.hotel-brand img { width: clamp(82px, 7.7vw, 109px); height: auto; }
+.hotel-brand span { margin: .1rem -.35em 0 0; font: 500 .53rem/1 Inter, sans-serif; letter-spacing: .38em; text-transform: uppercase; }
 .hotel-nav { display: none; }
 .hotel-nav.is-open { display: flex; flex-direction: column; position: absolute; inset: 100% 0 auto; gap: .35rem; padding: .75rem var(--gutter) 1.25rem; background: var(--linen); border-block: 1px solid var(--line); }
 .hotel-nav a, .footer-links a, .back-top { font-size: .85rem; font-weight: 500; }
@@ -152,7 +152,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.04; }
 
 @media (max-width: 419px) {
   .header-inner { gap: .45rem; }
-  .hotel-brand { gap: .5rem; }
   .header-actions { gap: .35rem; }
   .header-actions .button { font-size: .72rem; padding-inline: .7rem; gap: .35rem; }
   .footer-links { order: 1; width: 100%; }
@@ -161,7 +160,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.04; }
   .header-inner { padding-inline: .8rem; }
   .header-actions .button svg { display: none; }
   .header-actions .button { padding-inline: .6rem; }
-  .hotel-brand img { width: 24px; }
+  .hotel-brand img { width: 77px; }
 }
 @media (min-width: 760px) {
   .header-inner { min-height: clamp(76px,5.7vw,94px); }
