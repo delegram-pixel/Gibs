@@ -1,0 +1,97 @@
+.hero-line, .hero-line > * { display: block; }
+.hero-line { overflow: clip; padding-block: .13em; margin-block: -.13em; }
+.gallery-stage { position: absolute; inset: 0; }
+.gallery-stage .hero-photo { position: absolute; inset: 0; }
+.hero-photo[aria-hidden="true"] { opacity: 0; }
+.house-frame { overflow: hidden; width: 100%; height: 100%; max-height: 540px; aspect-ratio: 1.15; }
+.house-frame .house-image { display: block; max-height: none; }
+.menu-lines { position: relative; display: block; width: 20px; height: 10px; }
+.menu-lines::before, .menu-lines::after { content: ""; position: absolute; left: 0; width: 100%; height: 1.5px; background: currentColor; }
+.menu-lines::before { top: 0; }
+.menu-lines::after { bottom: 0; }
+.menu-toggle[aria-expanded="true"] .menu-lines::before { transform: translateY(4.25px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-lines::after { transform: translateY(-4.25px) rotate(-45deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-in-out: cubic-bezier(.65, 0, .35, 1); }
+  @keyframes line-rise { from { transform: translateY(115%); } }
+  @keyframes rise-in { from { opacity: 0; translate: 0 1.4rem; } }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes image-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes image-settle { from { scale: 1.13; } }
+  @keyframes draw-rule { from { scale: 0 1; } }
+  @keyframes draw-upright { from { scale: 1 0; } }
+
+  .hero-line > * { animation: line-rise 1s var(--ease-out) .08s backwards; }
+  .hero-line:nth-of-type(2) > * { animation-delay: .21s; }
+  .hero-copy p { animation: rise-in .85s var(--ease-out) .32s backwards; }
+  .hero-copy .button { animation: rise-in .8s var(--ease-out) .44s backwards; }
+  .hero-place, .gallery-bar { animation: fade-in .7s ease-out .48s backwards; }
+  .gallery-stage { animation: image-wipe 1s var(--ease-out) both; }
+  .gallery-stage .hero-photo { transition: opacity .55s ease-in-out; }
+  .gallery-name { animation: rise-in .5s var(--ease-out); }
+  .rooms-heading.in-view > *, .house-content.in-view > h2, .house-content.in-view > p {
+    animation: rise-in .85s var(--ease-out) backwards;
+  }
+  .rooms-heading.in-view > :nth-child(2), .house-content.in-view > p { animation-delay: .12s; }
+  .room-card.in-view .room-image-wrap, .house-frame.in-view {
+    animation: image-wipe .95s var(--ease-out) var(--room-delay, 0s) backwards;
+  }
+  .room-card.in-view .room-image-wrap img { animation: image-settle 1s var(--ease-out) var(--room-delay, 0s) backwards; }
+  .room-card.in-view .room-card-title, .room-card.in-view .room-meta {
+    animation: rise-in .75s var(--ease-out) var(--room-delay, 0s) backwards;
+  }
+  .footer-base { position: relative; border-top-color: transparent; }
+  .footer-base::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--line); transform-origin: left; }
+  .footer-base.in-view::before { animation: draw-rule 1.2s var(--ease-in-out); }
+
+  .button { position: relative; isolation: isolate; overflow: hidden; transition: color .35s; }
+  .button::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--button-fill); transform: scaleY(0); transform-origin: bottom; transition: transform .4s var(--ease-in-out); }
+  .button:is(:hover, :focus-visible)::before { transform: scaleY(1); }
+  .button-green { --button-fill: #46634d; }
+  .button-green:hover { background: var(--forest); }
+  .button-outline { --button-fill: var(--linen); }
+  .button-outline:is(:hover, :focus-visible) { background: transparent; color: var(--forest); }
+  .button svg, .room-open svg, .circle-button svg { transition: translate .35s var(--ease-out); }
+  .button:is(:hover, :focus-visible) svg, .room-card:is(:hover, :focus-visible) .room-open svg { translate: 2px -1px; }
+  .circle-button:hover svg { translate: 2px 0; }
+  .circle-button:first-child:hover svg { translate: -2px 0; }
+  .hotel-nav a, .footer-links a { position: relative; }
+  .hotel-nav a::after, .footer-links a::after { content: ""; position: absolute; inset: auto 0 .25em; height: 1px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale .35s var(--ease-out); }
+  .hotel-nav a:is(:hover, :focus-visible), .footer-links a:is(:hover, :focus-visible) { text-decoration: none; }
+  .hotel-nav a:is(:hover, :focus-visible)::after, .footer-links a:is(:hover, :focus-visible)::after { scale: 1; }
+  .room-card:is(:hover, :focus-visible) img { transform: scale(1.065); }
+  .room-open, .circle-button { transition: background-color .3s, color .3s; }
+  .menu-lines::before, .menu-lines::after { transition: transform .45s var(--ease-out); }
+  .room-dialog[open] { animation: rise-in .38s var(--ease-out); }
+  .room-dialog[open]::backdrop { animation: fade-in .3s ease-out; }
+  .guest-guide summary svg { transition: transform .3s var(--ease-out); }
+  .guest-guide details[open] p { animation: rise-in .35s var(--ease-out); }
+
+  @media (min-width: 760px) {
+    .room-card:nth-child(2) { --room-delay: .09s; }
+    .room-card:nth-child(3) { --room-delay: .18s; }
+    .planner-field { border-left-color: transparent; }
+    .planner-field::before { content: ""; position: absolute; inset: 0 auto 0 -1px; width: 1px; background: #c5cbbb; transform-origin: top; }
+    .planner-section.in-view .planner-field::before { animation: draw-upright 1s var(--ease-in-out); }
+  }
+  @media (max-width: 759px) {
+    .site-header .hotel-nav {
+      display: flex; flex-direction: column; position: absolute; inset: 100% 0 auto; gap: .35rem;
+      padding: .75rem var(--gutter) 1.25rem; background: var(--linen); border-block: 1px solid var(--line);
+      clip-path: inset(0 0 100%); visibility: hidden;
+      transition: clip-path .45s var(--ease-out), visibility 0s .45s;
+    }
+    .site-header .hotel-nav.is-open { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
+    .hotel-nav:not(.is-open) { pointer-events: none; }
+    .hotel-nav a::after { right: auto; width: 3rem; }
+  }
+  @supports (animation-timeline: view()) {
+    @keyframes house-parallax { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
+    .house-frame { view-timeline-name: --house; }
+    .house-image { animation: house-parallax linear both; animation-timeline: --house; }
+    @keyframes hero-parallax { from { transform: translateY(0) scale(1.04); } to { transform: translateY(4%) scale(1.1); } }
+    .hero-gallery { view-timeline-name: --hero; }
+    .gallery-stage .hero-photo { animation: hero-parallax linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+  }
+}
