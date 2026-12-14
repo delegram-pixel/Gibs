@@ -1,16 +1,20 @@
-# Alder House Hotel
+# The Gibs Hotel
 
-A static Next.js boutique hotel concept set in the Hudson Valley. Each guest room has its own photo gallery and an interactive Three.js tour. Visitors can orbit the furnished model, switch to views from the doorway and window, and download an itinerary for their dates. The models illustrate the bedroom layouts from the supplied images. The planner runs entirely in the browser. A downloaded plan does not reserve a room.
+A Port Harcourt hotel website built on the existing Next.js guest stay planner template. The rooms, photographs, contact details, services and rates come from The Gibs Hotel’s published pages. The contact page includes the property’s Google Maps listing and dated guest rating.
 
-## Preview and development
+## Run locally
 
-Use Node.js 24. On a fresh checkout, install dependencies with `npm ci`. Run `npm run dev` and open http://localhost:3000.
+Use Node.js 24 and install dependencies with `npm ci`. Run `npm run dev` and open http://localhost:3000.
 
-Run `npm run check` for linting, TypeScript checks and a production build. To serve the export, run `npm start`. For an offline preview, open `out/preview.html` directly and keep the exported directory together.
+Run `npm run check` for ESLint, TypeScript and the production build. Run `npm start` to serve the static export. For a file-based preview, open `out/preview.html` and keep the exported directory together.
 
-## Content and credits
+## Content
 
-The working hotel name, location and guest information are illustrative. Edit room details, amenities, navigation and the guest guide in `src/lib/hotel.ts`.
+Room rates, services and front desk details are in `src/lib/hotel.ts`. Gallery captions and dimensions are in `src/lib/hotel-photos.ts`. The stay planner can prepare an email enquiry or download an itinerary. Reservations are confirmed by the hotel.
 
-The interior imagery comes from the original Stryker Beds showcase by Lukas Rudrof. Image credits include [iwood](https://unsplash.com/de/fotos/%EC%B9%A8%EC%8B%A4%EC%97%90-%ED%9A%8C%EC%83%89-%EC%B9%A8%EB%8C%80-R5v8Xtc0ecg), [Hemant Kanojiya](https://unsplash.com/de/fotos/ein-schlafzimmer-mit-einem-bett-und-einem-deckenventilator-gFq5pVpXzf8), [Bilal Mansuri](https://unsplash.com/de/@itsbilalmn) and [vecstock on Freepik](https://www.freepik.com/free-ai-image/luxury-hotel-suite-modern-elegance-illuminated-naturally-generated-by-ai_41317369.htm). STIX Two Text is bundled under the SIL Open Font License in `public/fonts/STIX-OFL.txt`.
-# Alder-House
+Each room card links to an interactive 3D tour. The models use illustrative layouts with finishes based on the room photographs. Guests can explore from above, from the doorway or beside the window.
+
+The photographs and original logo belong to The Gibs Hotel. The local logo has a transparent background. [Hotel content sources](docs/research/gibs-hotel.md) · [Photograph inventory](docs/research/gibs-photo-sources.csv)
+
+STIX Two Text is bundled under the SIL Open Font License in `public/fonts/STIX-OFL.txt`.
+# Gibs
